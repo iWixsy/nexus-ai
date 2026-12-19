@@ -1,0 +1,32 @@
+{
+  "name": "nexus-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEXUS AI — Personal AI Command Center (Precision Telemetry Flight Deck)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build": "npm run build --workspace=@nexus/shared && npm run build --workspace=@nexus/web && npm run build --workspace=@nexus/server",
+    "dev:server": "npm run dev --workspace=@nexus/server",
+    "dev:web": "npm run dev --workspace=@nexus/web",
+    "start": "npm run start --workspace=@nexus/server",
+    "typecheck": "npm run build --workspace=@nexus/shared && npm run typecheck --workspace=@nexus/server && npm run typecheck --workspace=@nexus/web",
+    "lint": "eslint \"packages/*/src/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\"",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/node": "^22.13.5",
+    "eslint": "^9.21.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.25.0",
+    "vitest": "^3.0.7"
+  }
+}

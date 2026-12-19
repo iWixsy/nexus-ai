@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.tsbuildinfo
+data/
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.dpapi
+data/*.key
+data/*.pid
+data/*.token
+data/logs/
+data/backups/
+nexus.local.json
+.env
+.env.*
+!.env.example

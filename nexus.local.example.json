@@ -1,0 +1,49 @@
+{
+  "projects": [
+    {
+      "slug": "my-web-app",
+      "name": "My Web App",
+      "description": "Primary full-stack application workspace",
+      "colorHex": "#22c55e",
+      "pathMatchers": [
+        "/home/user/projects/my-web-app",
+        "my-web-app"
+      ],
+      "gitRepoPath": "/home/user/projects/my-web-app",
+      "priority": 10
+    },
+    {
+      "slug": "ai-tooling",
+      "name": "AI Tooling",
+      "description": "Local scripts, prompts, and automation workflows",
+      "colorHex": "#14b8a6",
+      "pathMatchers": [
+        "/home/user/projects/ai-tooling",
+        "ai-tooling"
+      ],
+      "gitRepoPath": null,
+      "priority": 20
+    }
+  ],
+  "ignorePathPatterns": [
+    "archived-legacy-project"
+  ],
+  "subscriptions": [
+    {
+      "id": "sub-ide-plan",
+      "name": "AI IDE Subscription",
+      "platform": "antigravity",
+      "monthlyCostUsd": 20,
+      "active": true,
+      "billingDay": 1
+    },
+    {
+      "id": "sub-codex-plan",
+      "name": "ChatGPT Plus / Codex CLI",
+      "platform": "openai_codex",
+      "monthlyCostUsd": 20,
+      "active": true,
+      "billingDay": 1
+    }
+  ]
+}
