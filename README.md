@@ -77,7 +77,7 @@
 ### 1. Clone & Set Up (All Platforms)
 
 ```bash
-git clone https://github.com/<your-username>/nexus-ai.git
+git clone https://github.com/iWixsy/nexus-ai.git
 cd nexus-ai
 npm run setup
 ```

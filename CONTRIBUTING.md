@@ -11,7 +11,7 @@ Thank you for your interest in contributing to **NEXUS AI — Personal AI Comman
 ## Local Development Setup
 
 ```bash
-git clone https://github.com/<your-username>/NEXUS-AI.git
+git clone https://github.com/iWixsy/nexus-ai.git
 cd NEXUS-AI
 npm run setup
 ```

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -704,9 +705,16 @@ export class AntigravityCollector {
                 ? `Araçlar: ${toolTraces.map((t) => t.name).join(', ')}`.slice(0, 220)
                 : `${model} planlayıcı yanıtı`);
 
-            const stepKey = item.step_index !== undefined ? String(item.step_index) : `ln${i}`;
+            const stepKey =
+              item.step_index !== undefined
+                ? String(item.step_index)
+                : `ln${readRes.nextOffset}-${i}`;
             const externalTurnId = `step-${stepKey}-${occurredAt}`;
-            const turnId = `ag-turn-${target.convId.slice(0, 12)}-${stepKey}`;
+            const turnHash = createHash('sha256')
+              .update(`${target.convId}:${externalTurnId}`)
+              .digest('hex')
+              .slice(0, 16);
+            const turnId = `ag-turn-${target.convId.slice(0, 12)}-${stepKey}-${turnHash}`;
 
             const res = insertTurnStmt.run({
               id: turnId,
