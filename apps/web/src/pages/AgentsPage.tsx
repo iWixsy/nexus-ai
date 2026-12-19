@@ -212,10 +212,10 @@ export function AgentsPage() {
         {
           type: 'graph',
           layout: graphLayout,
-          top: 44,
-          bottom: 32,
-          left: 36,
-          right: 36,
+          top: 68,
+          bottom: 36,
+          left: 44,
+          right: 44,
           roam: true,
           draggable: true,
           categories: [
@@ -225,9 +225,9 @@ export function AgentsPage() {
           edgeSymbol: ['circle', 'arrow'],
           edgeSymbolSize: [3, 7],
           force: {
-            repulsion: 290,
-            edgeLength: [80, 140],
-            gravity: 0.14,
+            repulsion: 230,
+            edgeLength: [75, 130],
+            gravity: 0.2,
           },
           circular: {
             rotateLabel: false,

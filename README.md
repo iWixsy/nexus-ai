@@ -62,6 +62,9 @@
 | --- | --- | --- |
 | **Antigravity IDE** | Local JSONL tailing | Byte-offset cursor tracking across local session logs |
 | **OpenAI Codex CLI** | Local JSONL tailing | Reads local session & index files |
+| **Claude Code CLI** | Local JSONL tailing | Reads `~/.claude/projects/**/*.jsonl` with 5D token usage & shadow value |
+| **Cline / Roo Code (VS Code)** | Local JSON scan | Reads `ui_messages.json` from VS Code / Cursor / VSCodium globalStorage |
+| **Cursor / Windsurf / Custom** | Local Ingest Bridge | Use `POST /api/v1/ingest` (no fragile cookie scraping or DB locking) |
 | **Local Git Repositories** | `git log` | Event-only commit correlation (`tokens = NULL`) |
 | **ChatGPT / Claude Data Export** | Official ZIP upload | Parsed safely with `EST.` accuracy label |
 | **Local Ingest API** | `POST /api/v1/ingest` | Push structured telemetry from your own scripts/agents |

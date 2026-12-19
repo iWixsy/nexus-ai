@@ -19,6 +19,9 @@ export type DateRangePreset = (typeof DATE_RANGE_PRESETS)[number];
 export const PLATFORMS = [
   'antigravity',
   'openai_codex',
+  'claude_code',
+  'cline',
+  'cursor',
   'openai_api',
   'anthropic_api',
   'chatgpt_export',

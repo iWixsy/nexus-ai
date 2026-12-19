@@ -498,17 +498,20 @@ export function OverviewPage() {
                   </div>
                   {data.topModel ? (
                     <div className="mt-2.5 space-y-1.5">
-                      <div className="font-mono text-sm font-semibold text-white break-all">
+                      <div
+                        className="font-mono text-sm font-semibold text-white truncate"
+                        title={data.topModel.model}
+                      >
                         {data.topModel.model}
                       </div>
                       <div className="text-xs text-zinc-400">
                         {getPlatformLabel(data.topModel.platform, locale)}
                       </div>
-                      <div className="flex items-center justify-between pt-2 border-t border-white/[0.06] font-mono text-xs tabular-nums whitespace-nowrap">
-                        <span className="text-amber-300">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-2 border-t border-white/[0.06] font-mono text-xs tabular-nums">
+                        <span className="text-amber-300 whitespace-nowrap">
                           {formatCompactNumber(data.topModel.totalTokens)} tok
                         </span>
-                        <span className="text-sky-300">
+                        <span className="text-sky-300 whitespace-nowrap">
                           {formatUsd(data.topModel.shadowApiValueUsd)} {tx('shadow', 'gölge')}
                         </span>
                       </div>
@@ -545,12 +548,12 @@ export function OverviewPage() {
                         {formatCompactNumber(data.topProject.taskCount)}{' '}
                         {tx('logged tasks', 'kayıtlı görev')}
                       </div>
-                      <div className="flex items-center justify-between pt-2 border-t border-white/[0.06] font-mono text-xs tabular-nums whitespace-nowrap">
-                        <span className="text-white">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-2 border-t border-white/[0.06] font-mono text-xs tabular-nums">
+                        <span className="text-white whitespace-nowrap">
                           {formatCompactNumber(data.topProject.totalTokens)} {tx('tokens', 'token')}
                         </span>
                         <span
-                          className="rounded px-1.5 py-0.5 text-[10px]"
+                          className="rounded px-1.5 py-0.5 text-[10px] whitespace-nowrap shrink-0"
                           style={{
                             backgroundColor: `${data.topProject.colorHex}22`,
                             color: data.topProject.colorHex,

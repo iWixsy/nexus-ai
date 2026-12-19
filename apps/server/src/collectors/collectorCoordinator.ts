@@ -5,6 +5,8 @@ import type { CollectorStatusItem, LiveWsMessage } from '@nexus/shared';
 import type { NexusDbContext } from '../db/connection.js';
 import type { WorkspacePathResolver } from '../domain/workspaceResolver.js';
 import { AntigravityCollector } from './antigravityCollector.js';
+import { ClaudeCodeCollector } from './claudeCodeCollector.js';
+import { ClineCollector } from './clineCollector.js';
 import { CodexCollector } from './codexCollector.js';
 import { GitCollector } from './gitCollector.js';
 import type { JournalService } from './journalService.js';
@@ -14,6 +16,8 @@ export interface CoordinatorSyncSummary {
   antigravityTurns: number;
   antigravityHandoffs: number;
   codexTurns: number;
+  claudeCodeTurns: number;
+  clineTurns: number;
   gitCommits: number;
   journalsUpdated: number;
   totalTasks: number;
@@ -23,6 +27,8 @@ export interface CoordinatorSyncSummary {
 export class CollectorCoordinator {
   public readonly antigravity: AntigravityCollector;
   public readonly codex: CodexCollector;
+  public readonly claudeCode: ClaudeCodeCollector;
+  public readonly cline: ClineCollector;
   public readonly git: GitCollector;
 
   private watcher: FSWatcher | null = null;
@@ -37,6 +43,8 @@ export class CollectorCoordinator {
     options?: {
       antigravityBrainDir?: string;
       codexDir?: string;
+      claudeCodeDir?: string;
+      clineDir?: string;
     }
   ) {
     this.antigravity = new AntigravityCollector(
@@ -48,6 +56,16 @@ export class CollectorCoordinator {
       () => this.dbCtx.sqlite,
       this.resolver,
       options?.codexDir
+    );
+    this.claudeCode = new ClaudeCodeCollector(
+      () => this.dbCtx.sqlite,
+      this.resolver,
+      options?.claudeCodeDir
+    );
+    this.cline = new ClineCollector(
+      () => this.dbCtx.sqlite,
+      this.resolver,
+      options?.clineDir
     );
     this.git = new GitCollector(() => this.dbCtx.sqlite, this.resolver);
   }
@@ -80,6 +98,8 @@ export class CollectorCoordinator {
 
         const agRes = await this.antigravity.sync();
         const cxRes = this.codex.sync();
+        const ccRes = this.claudeCode.sync();
+        const clRes = this.cline.sync();
         const gitRes = this.git.sync();
 
         this.dbCtx.rebuildRollupsAndAnomalies();
@@ -90,12 +110,15 @@ export class CollectorCoordinator {
         for (const item of [
           ...agRes.emittedActivities.slice(0, 5),
           ...cxRes.emittedActivities.slice(0, 5),
+          ...ccRes.emittedActivities.slice(0, 5),
+          ...clRes.emittedActivities.slice(0, 5),
           ...gitRes.emittedActivities.slice(0, 3),
         ]) {
           this.broadcast({ type: 'activity', item });
         }
 
-        const totalNewTurns = agRes.newTurns + cxRes.newTurns;
+        const totalNewTurns =
+          agRes.newTurns + cxRes.newTurns + ccRes.newTurns + clRes.newTurns;
         if (totalNewTurns > 0 || gitRes.newCommits > 0 || triggerSource === 'manual') {
           this.broadcast({
             type: 'sync_completed',
@@ -120,6 +143,8 @@ export class CollectorCoordinator {
           antigravityTurns: agRes.newTurns,
           antigravityHandoffs: agRes.newHandoffs,
           codexTurns: cxRes.newTurns,
+          claudeCodeTurns: ccRes.newTurns,
+          clineTurns: clRes.newTurns,
           gitCommits: gitRes.newCommits,
           journalsUpdated,
           totalTasks: totals.totalTasks,
@@ -145,6 +170,11 @@ export class CollectorCoordinator {
     const codexSessions = path.join(this.codex.getSourcePath(), 'sessions');
     if (fs.existsSync(codexSessions)) {
       watchPaths.push(codexSessions);
+    }
+
+    const claudeProjects = this.claudeCode.getSourcePath();
+    if (fs.existsSync(claudeProjects)) {
+      watchPaths.push(claudeProjects);
     }
 
     if (watchPaths.length === 0) return;
@@ -216,6 +246,16 @@ export class CollectorCoordinator {
         collectorName: 'openai_codex',
         displayName: 'OpenAI Codex CLI Session Collector',
         sourcePath: this.codex.getSourcePath(),
+      },
+      {
+        collectorName: 'claude_code',
+        displayName: 'Claude Code CLI Session Collector',
+        sourcePath: this.claudeCode.getSourcePath(),
+      },
+      {
+        collectorName: 'cline',
+        displayName: 'Cline / Roo Code Task Collector',
+        sourcePath: this.cline.getSourcePath(),
       },
       {
         collectorName: 'local_git',

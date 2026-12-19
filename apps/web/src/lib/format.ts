@@ -164,6 +164,9 @@ export function getPlatformLabel(platform: PlatformId | string, locale: Locale =
   const trMap: Record<string, string> = {
     antigravity: 'Antigravity IDE',
     openai_codex: 'OpenAI Codex',
+    claude_code: 'Claude Code',
+    cline: 'Cline / Roo Code',
+    cursor: 'Cursor',
     openai_api: 'OpenAI API',
     anthropic_api: 'Anthropic API',
     chatgpt_export: 'ChatGPT Export',
